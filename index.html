@@ -576,8 +576,12 @@ const DOCS=[
  {id:'sharma',name:'Dr. Ananya Sharma',spec:'Cardiology'},
  {id:'nair',name:'Dr. Meera Nair',spec:'Paediatrics'},
  {id:'mehta',name:'Dr. Arjun Mehta',spec:'Orthopaedics'},
- // departments without a named doctor yet
- ...['Neurology','Oncology','Ophthalmology','Pulmonology','Dental care','Diagnostics & labs'].map((spec,i)=>({id:'any'+i,name:'First available doctor',spec}))
+ {id:'iyer',name:'Dr. Rohan Iyer',spec:'Neurology'},
+ {id:'khanna',name:'Dr. Kabir Khanna',spec:'Oncology'},
+ {id:'rao',name:'Dr. Aditya Rao',spec:'Ophthalmology'},
+ {id:'reddy',name:'Dr. Vikram Reddy',spec:'Pulmonology'},
+ {id:'kapoor',name:'Dr. Nikhil Kapoor',spec:'Dental care'},
+ {id:'menon',name:'Dr. Priya Menon',spec:'Diagnostics & labs'}
 ];
 const TIMES=['09:00','09:30','10:30','11:15','12:30','14:00','15:15','16:00','17:30','19:00'];
 const DAYN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -595,7 +599,7 @@ let st={doc:'malik',day:'',time:'',name:'',phone:'',done:false};
 const save=()=>H?.snapshot?.(()=>st);
 const opt=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o};
 const sDoc=$('#b-doc'),sDay=$('#b-day'),tBox=$('#b-time');
-DOCS.forEach(d=>sDoc.append(opt(d.id,d.id.startsWith('any')?d.spec+' · First available':d.name+' · '+d.spec)));
+DOCS.forEach(d=>sDoc.append(opt(d.id,d.name+' · '+d.spec)));
 const passed=(d,t)=>{const [h,m]=t.split(':').map(Number),n=new Date();return d.getTime()===today.getTime()&&h*60+m<=n.getHours()*60+n.getMinutes()};
 const free=d=>TIMES.filter(t=>!passed(d,t)&&!busy(d,t));
 const firstDay=key(dayList.find(d=>free(d).length>2));
@@ -604,7 +608,7 @@ function render(err){
  const doc=DOCS.find(d=>d.id===st.doc)||DOCS[0];
  const d=dayList.find(x=>key(x)===st.day);
  sDoc.value=doc.id;sDay.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===st.day));
- const any=doc.id.startsWith('any'),pic='images/real/'+'doc-'+(any?'any':doc.id)+'.webp',im=$('#k-img');
+ const pic='images/real/doc-'+doc.id+'.webp',im=$('#k-img');
  if(im.getAttribute('src')!==pic){im.src=pic;im.className='';void im.offsetWidth;im.className='in'}
  
  $('#d-lbl').textContent=span5;$('#t-lbl').textContent=d?fmt(d):'Time';
@@ -620,7 +624,7 @@ function render(err){
  if(err){r.className='err';r.textContent=err}
  else r.textContent='Sample page · requests are not sent';
  $('#form2').hidden=st.done;$('#done').hidden=!st.done;
- if(st.done&&d){$('#done-h').textContent=`See you ${fmt(d)} at ${st.time}`;$('#done-txt').textContent=`Thank you, ${st.name.trim().split(' ')[0]}. Your ${doc.spec} visit with ${doc.id.startsWith("any")?"the first available doctor":doc.name} is requested and our front desk will call to confirm. This sample page doesn’t send requests yet.`}
+ if(st.done&&d){$('#done-h').textContent=`See you ${fmt(d)} at ${st.time}`;$('#done-txt').textContent=`Thank you, ${st.name.trim().split(' ')[0]}. Your ${doc.spec} visit with ${doc.name} is requested and our front desk will call to confirm. This sample page doesn’t send requests yet.`}
 }
 const set=o=>{Object.assign(st,o);render();save()};
 sDoc.addEventListener('change',()=>set({doc:sDoc.value}));
